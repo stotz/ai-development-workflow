@@ -1,0 +1,8 @@
+{
+  "name": "ai",
+  "version": "0.1.0",
+  "description": "AI development workflow: specification, implementation, review and audit with specialized agents",
+  "author": { "name": "stotz" },
+  "repository": "https://github.com/stotz/ai-development-workflow",
+  "license": "MIT"
+}

@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# Source archive created by dump_src.sh
+*.tar.bz2
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+
+# Claude Code (local, per-user settings)
+.claude/settings.local.json
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

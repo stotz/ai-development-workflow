@@ -1,0 +1,27 @@
+# Line endings: LF everywhere, in the index and in the working tree.
+# Overrides core.autocrlf of any user/system config, so no CRLF conversion.
+* text=auto eol=lf
+
+# Text files (explicit, so detection never guesses wrong)
+*.md        text eol=lf diff=markdown
+*.json      text eol=lf
+*.py        text eol=lf diff=python
+*.kts       text eol=lf
+*.kt        text eol=lf
+*.yml       text eol=lf
+*.yaml      text eol=lf
+*.toml      text eol=lf
+*.sh        text eol=lf
+.editorconfig  text eol=lf
+.gitattributes text eol=lf
+.gitignore     text eol=lf
+
+# Binary files: no EOL normalization, no textual diff
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary
+*.pdf   binary
+*.zip   binary
+*.jar   binary

@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Line endings (LF only)
+        run: |
+          crlf=$(git ls-files --eol | grep -E '^i/(crlf|mixed)' || true)
+          if [ -n "$crlf" ]; then
+            echo "::error::Files with CRLF line endings in the index:"
+            echo "$crlf"
+            exit 1
+          fi
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests

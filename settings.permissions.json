@@ -1,0 +1,40 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/devl/ai-development-workflow/**)",
+      "Bash(git add *)",
+      "Bash(git mv *)"
+    ],
+    "ask": [
+      "Bash(git rm *)",
+      "Bash(git reset *)",
+      "Bash(git restore *)",
+      "Bash(git checkout *)",
+      "Bash(git switch *)",
+      "Bash(git clean *)",
+      "Bash(git stash *)",
+      "Bash(git rebase *)",
+      "Bash(git tag *)",
+      "Bash(git -C * rm *)",
+      "Bash(git -C * reset *)",
+      "Bash(git -C * restore *)",
+      "Bash(git -C * checkout *)",
+      "Bash(git -C * switch *)",
+      "Bash(git -C * clean *)",
+      "Bash(git -C * stash *)",
+      "Bash(git -C * rebase *)",
+      "Bash(git -C * tag *)"
+    ],
+    "deny": [
+      "Bash(git commit *)",
+      "Bash(git push *)",
+      "Bash(git -C * commit *)",
+      "Bash(git -C * push *)",
+      "Bash(git add -A *)",
+      "Bash(git add --all *)",
+      "Bash(git add .)",
+      "Read(//**/ai_protected_storage/**)",
+      "Edit(//**/ai_protected_storage/**)"
+    ]
+  }
+}

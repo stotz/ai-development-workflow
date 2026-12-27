@@ -36,7 +36,7 @@ Die Pfade gelten für einen Klon unter `C:/devl/ai-development-workflow`. Unter 
 
 Der Pfad ist absolut und mit Schrägstrichen geschrieben. Umgebungsvariablen wie `$DEVL_ROOT` sind in der Dokumentation von Claude Code für Importe nicht vorgesehen.
 
-**3. Berechtigungen übernehmen (empfohlen):** Die Regeln aus [settings.permissions.json](settings.permissions.json) in `~/.claude/settings.json` ergänzen. Sie sperren Commit und Push, verlangen für verwerfende Git-Befehle eine Rückfrage und schützen `ai_protected_storage`. Das verhindert Versehen, ist aber keine vollständige Sicherheitsgrenze.
+**3. Berechtigungen übernehmen (empfohlen):** Die Regeln aus [settings.permissions.json](settings.permissions.json) in `~/.claude/settings.json` ergänzen. Sie sperren Commit und Push, verlangen für verwerfende Git-Befehle eine Rückfrage und schützen `ai_protected_storage`. Jede Git-Regel steht doppelt, als `Bash(...)` und als `PowerShell(...)`, denn Bash-Regeln gelten nicht für das PowerShell-Tool. Befehle, die den Namen `ai_protected_storage` enthalten, sind ganz gesperrt. Das verhindert Versehen, ist aber keine vollständige Sicherheitsgrenze.
 
 **4. Aufräumen:** Steht das Farbschema «Diagram colors (Mermaid)» noch in `~/.claude/CLAUDE.md`, dort löschen. Es liegt jetzt in `skills/doku-standard/diagram_colors.md`.
 

@@ -8,6 +8,17 @@ The audit standard has its own version in `skills/audit-standard/SKILL.md`.
 
 ## [Unreleased]
 
+### Added
+
+- Tests for the permission rules: same rules for Bash and PowerShell, no gap for commands without arguments.
+
+### Fixed
+
+- `settings.permissions.json` also covers the PowerShell tool. Claude Code applies `Bash(...)` rules only to Bash, so on Windows commit and push were not blocked.
+- The rules for `git -C <path>` also cover commands without further arguments, such as `git -C . push`.
+- `git -c <setting> commit` and `git -c <setting> push` are blocked.
+- Commands that contain `ai_protected_storage` are blocked in Bash and PowerShell.
+
 ## [0.1.0] - 2026-12-27
 
 ### Added

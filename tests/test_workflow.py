@@ -10,6 +10,7 @@ PLUGIN = json.loads((ROOT / ".claude-plugin/plugin.json").read_text(encoding="ut
 PREFIX = PLUGIN["name"] + ":"
 SKILLS = {p.parent.name: p for p in (ROOT / "skills").glob("*/SKILL.md")}
 AGENTS = {p.stem: p for p in (ROOT / "agents").glob("*.md")}
+PERMISSIONS = json.loads((ROOT / "settings.permissions.json").read_text(encoding="utf-8"))["permissions"]
 MARKDOWN = [p for p in ROOT.rglob("*.md") if ".git" not in p.parts]
 
 
@@ -60,6 +61,20 @@ class WorkflowTest(unittest.TestCase):
     def test_german_files_use_swiss_spelling(self):
         for path in MARKDOWN:
             self.assertNotIn("\u00df", text(path), path)
+
+    def test_command_rules_cover_bash_and_powershell(self):
+        # Claude Code applies Bash(...) rules only to Bash.
+        for kind, rules in PERMISSIONS.items():
+            bash = {r.removeprefix("Bash") for r in rules if r.startswith("Bash(")}
+            powershell = {r.removeprefix("PowerShell") for r in rules if r.startswith("PowerShell(")}
+            self.assertEqual(bash, powershell, kind)
+
+    def test_rules_with_two_wildcards_have_a_form_without_arguments(self):
+        # A trailing " *" matches the bare command only if it is the only wildcard.
+        for kind, rules in PERMISSIONS.items():
+            for rule in rules:
+                if rule.endswith(" *)") and rule.count("*") > 1:
+                    self.assertIn(rule.removesuffix(" *)") + ")", rules, kind)
 
 
 if __name__ == "__main__":

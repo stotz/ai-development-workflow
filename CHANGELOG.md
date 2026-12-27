@@ -11,6 +11,7 @@ The audit standard has its own version in `skills/audit-standard/SKILL.md`.
 ### Added
 
 - Tests for the permission rules: same rules for Bash and PowerShell, no gap for commands without arguments.
+- Tests for `dump_src.sh` that run it in a temporary git repository.
 
 ### Fixed
 
@@ -18,6 +19,7 @@ The audit standard has its own version in `skills/audit-standard/SKILL.md`.
 - The rules for `git -C <path>` also cover commands without further arguments, such as `git -C . push`.
 - `git -c <setting> commit` and `git -c <setting> push` are blocked.
 - Commands that contain `ai_protected_storage` are blocked in Bash and PowerShell.
+- `dump_src.sh` no longer silently omits tracked files with non-ASCII characters in their path, such as umlauts.
 
 ## [0.1.0] - 2026-12-27
 

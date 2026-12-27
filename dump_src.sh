@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# version: 2.6.0 (bugfixes + cleanup)
+# version: 2.6.1 (include tracked paths with non-ASCII characters)
 
 set -euo pipefail
 
@@ -172,7 +172,8 @@ extra_files_missing=()
 # 1. Collect git files
 # ------------------------------------------------------------------------------
 section "Collecting git files"
-mapfile -t git_files < <(git ls-files)
+# NUL-separated so that paths with non-ASCII characters are read unquoted.
+mapfile -d '' -t git_files < <(git ls-files -z)
 git_files_count="${#git_files[@]}"
 info "Found ${git_files_count} tracked git files."
 

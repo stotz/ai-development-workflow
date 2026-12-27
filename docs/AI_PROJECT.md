@@ -5,9 +5,9 @@ Dieses Dokument erweitert die globale `AI_Instructions.md` für dieses Projekt u
 ## Profil
 
 - Projekt: AI Development Workflow, Claude-Code-Plugin `ai` mit globaler Instruktion, Agents, Skills, Standards und Vorlagen
-- Art: Plugin aus Markdown- und JSON-Dateien, dazu das Skript `dump_src.sh` und Konsistenztests in Python
+- Art: Plugin aus Markdown- und JSON-Dateien, dazu das Skript `dump_src.sh`, Konsistenztests für das Plugin und Verhaltenstests für `dump_src.sh` in Python
 - Sprache und Build: Markdown, JSON, Bash (`dump_src.sh`), Python 3.12 (nur Tests), kein Build
-- Produktionscode: `dump_src.sh`, bisher ohne Tests
+- Produktionscode: `dump_src.sh`, Verhaltenstests in `tests/test_dump_src.py`
 - Nutzer der öffentlichen API: alle Projekte, die das Plugin laden. Öffentlich sind die Namen der Agents und Skills (`ai:<name>`), `AI_Instructions.md`, die Vorlagen und `settings.permissions.json`
 - Daten im Repository: keine
 - Dokumentationsstandard: `doku-standard`
